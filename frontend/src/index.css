@@ -1,0 +1,67 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Italiana&family=JetBrains+Mono:wght@100..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #EAE6DB;
+  --color-ink: #1C1C1A;
+  --color-accent: #E53935;
+  --color-secondary-paper: #DEDAD0;
+  --color-receipt-bg: #F4F1EA;
+  --color-receipt-line: #B5B0A1;
+
+  --font-editorial: 'Italiana', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased min-h-screen selection:bg-ink selection:text-paper;
+  }
+}
+
+.border-dashed-custom {
+  background-image: linear-gradient(to right, var(--color-receipt-line) 50%, transparent 50%);
+  background-position: bottom;
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+}
+
+.border-dashed-custom-y {
+  background-image: linear-gradient(to bottom, var(--color-receipt-line) 50%, transparent 50%);
+  background-position: right;
+  background-size: 1px 8px;
+  background-repeat: repeat-y;
+}
+
+.zigzag-top {
+  position: relative;
+}
+.zigzag-top::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(-45deg, transparent 6px, var(--color-receipt-bg) 0),
+              linear-gradient(45deg, transparent 6px, var(--color-receipt-bg) 0);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
+.zigzag-bottom {
+  position: relative;
+}
+.zigzag-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(-45deg, var(--color-receipt-bg) 6px, transparent 0),
+              linear-gradient(45deg, var(--color-receipt-bg) 6px, transparent 0);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+}
